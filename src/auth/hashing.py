@@ -14,6 +14,6 @@ async def hash_password(password):
     return hashing
 
 
-async def dehash(password, hash_password):
+async def dehash_password(password, hash_password):
     verify = pwd_context.verify(password, hash_password)
     return verify

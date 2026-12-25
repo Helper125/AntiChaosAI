@@ -1,8 +1,7 @@
 from aiogram.fsm.state import State, StatesGroup
 
 class Register(StatesGroup):
-    user_tg_id = State()
-    username_tg = State()
+    username = State()
     password1 = State()
     password2 = State()
 
