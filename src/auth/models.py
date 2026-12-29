@@ -3,15 +3,14 @@ from sqlalchemy import String, Integer, BigInteger, Boolean, DateTime
 from ..database.database import Base
 from datetime import datetime
 
-class User(Base):
+class User_tg(Base):
     __tablename__ = "users"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    user_tg_id: Mapped[int] = mapped_column(BigInteger, unique=True)
+    tg_id: Mapped[int] = mapped_column(BigInteger, unique=True)
+    first_name: Mapped[str] = mapped_column(String, nullable=True)
     username: Mapped[str] = mapped_column(String(100), unique=True, nullable=True)
-    email: Mapped[str] = mapped_column(String, unique=True, nullable=True, default=None)
-    password: Mapped[str] = mapped_column(String, nullable=False)
-    login: Mapped[bool] = mapped_column(Boolean, default=False)
+    language: Mapped[str] = mapped_column(String, nullable=True)
     admin: Mapped[bool] = mapped_column(Boolean, default=False)
     banned: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
