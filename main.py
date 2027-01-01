@@ -6,6 +6,7 @@ from aiogram import Bot, Dispatcher
 
 from src.start import router as start_router
 from src.auth.handlers import router as auth_router
+from src.voice_message.handlers import router as voice_message_router
 from src.database.database import engine, Base
 
 load_dotenv()
@@ -13,7 +14,7 @@ load_dotenv()
 TOKEN_BOT_TG = getenv("TOKEN_BOT_TG")
 dp = Dispatcher()
 
-dp.include_routers(start_router, auth_router)
+dp.include_routers(start_router, auth_router, voice_message_router)
 
 @dp.startup()
 async def on_startup():
